@@ -37,7 +37,7 @@ Open the local URL printed by Streamlit. Select **Ash** and enter **1.25** hours
 3. The wallet takes the recipient from the selected candidate's dedicated test account. It checks the client's balance against the wage plus the maximum possible fee, then sends a plain account-to-account transfer using the in-process Py-EVM backend.
 4. The test backend mines the transfer. Only a receipt with a success status enters the payment history. The actual fee is gas used × effective gas price; it can be smaller than the fee allowance checked before sending.
 
-**An interview exercise:** Explain why a transaction hash alone cannot establish that the recipient was paid. Then inspect [the balance-change test](tests/test_hiring.py): it checks the recipient's increase, the client's decrease, the fee, and the receipt for the same payment.
+**Why the balance check matters:** a transaction hash alone cannot establish that the recipient was paid. [The balance-change test](tests/test_hiring.py) therefore checks the recipient's increase, the client's decrease, the fee, and the receipt for the same payment.
 
 ## Run the tests
 
